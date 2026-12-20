@@ -75,15 +75,33 @@ public final class AddonImporter {
                 and stores the converted files under generated/. Nothing is downloaded.
                 """);
         }
+        Path found;
         try (Stream<Path> files = Files.list(root)) {
-            return files.filter(p -> {
+            found = files.filter(p -> {
                         String n = p.getFileName().toString().toLowerCase(Locale.ROOT);
                         return n.endsWith(".mcaddon") || n.endsWith(".zip");
                     })
                     .max(Comparator.comparingLong(p -> p.toFile().lastModified()))
                     .orElse(null);
         }
+        return found != null ? found : unpackBundled();
     }
+
+    /**
+     * A personal build can carry the player's own add-on inside the jar (see the bundledJar
+     * Gradle task); it is copied out to the mod's folder on first launch. Release jars have none.
+     */
+    private Path unpackBundled() throws IOException {
+        try (java.io.InputStream in = AddonImporter.class.getResourceAsStream("/" + BUNDLED)) {
+            if (in == null) return null;
+            Path out = root.resolve("VillagerNews.mcaddon");
+            Files.copy(in, out);
+            LOG.info("Unpacked the add-on bundled in the mod jar to {}", out);
+            return out;
+        }
+    }
+
+    private static final String BUNDLED = "villagernews_bundled/VillagerNews.mcaddon";
 
     /**
      * Imports the add-on when it changed since the last run.

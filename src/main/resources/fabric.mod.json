@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Villager News (Java Port)",
   "description": "Unofficial Fabric port of the Villager News add-on. Ships no add-on assets: it reads them from your own copy of VillagerNews.mcaddon.",
-  "authors": ["Port contributors"],
+  "authors": ["dashiellbenton"],
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {

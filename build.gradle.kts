@@ -74,3 +74,23 @@ tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release = 25
 }
+
+// A personal build with your own add-on inside the jar, so it needs no setup:
+//   ./gradlew bundledJar -PbundleAddon=/path/to/VillagerNews.mcaddon
+// Never publish these jars: they contain the add-on's assets.
+providers.gradleProperty("bundleAddon").orNull?.let { addonPath ->
+    val bundledJar = tasks.register<Jar>("bundledJar") {
+        group = "build"
+        description = "Builds a jar with your own add-on bundled in it, for personal use."
+        archiveClassifier = "bundled"
+        val jar = tasks.named<Jar>("jar")
+        dependsOn(jar)
+        from(jar.flatMap { it.archiveFile }.map { zipTree(it) })
+        from(file(addonPath)) {
+            into("villagernews_bundled")
+            rename { "VillagerNews.mcaddon" }
+        }
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+    tasks.named("assemble") { dependsOn(bundledJar) }
+}

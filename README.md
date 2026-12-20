@@ -25,3 +25,14 @@ Dedicated servers need the add-on too, in the same place.
 ```
 
 The jars are written to `versions/<version>/build/libs/`.
+
+### Personal build with the add-on inside
+
+If you don't want to copy the add-on by hand, you can build a jar for yourself that carries it:
+
+```
+./gradlew :26.4.1:bundledJar -PbundleAddon=/path/to/VillagerNews.mcaddon
+```
+
+On first launch the mod copies the bundled add-on into `villagernews/`.
+These jars contain the add-on's assets, so don't share them.
