@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "villagernews",
+  "version": "${version}",
+  "name": "Villager News (Java Port)",
+  "description": "Unofficial Fabric port of the Villager News add-on. Ships no add-on assets: it reads them from your own copy of VillagerNews.mcaddon.",
+  "authors": ["Port contributors"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.villagernews.VillagerNews"],
+    "client": ["dev.villagernews.client.VillagerNewsClient"]
+  },
+  "mixins": ["villagernews.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "${mcdep}",
+    "fabric-api": "*",
+    "geckolib": "*"
+  }
+}

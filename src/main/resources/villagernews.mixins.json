@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.villagernews.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AbstractVillagerMixin",
+    "BlockItemMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "RaidsMixin",
+    "ServerPlayerMixin",
+    "VillagerMixin",
+    "JukeboxSongPlayerMixin",
+    "ServerPackRepositoryMixin"
+  ],
+  "client": [
+    "client.EntityRenderersMixin",
+    "client.PackRepositoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
